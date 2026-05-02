@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="QR Studio — Free QR Code Generator. Generate QR codes for websites, text, email, phone, Wi-Fi and contacts instantly." />
+  <title>QR Studio — Free QR Code Generator</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- QRCode.js Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Our CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Background grid -->
+  <div class="bg-grid"></div>
+  <div class="glow"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <div class="logo">QR<span>Studio</span></div>
+    <div class="nav-right">
+      <span class="nav-badge">Free &amp; Open</span>
+      <a class="nav-github" href="https://github.com/" target="_blank">⭐ Star on GitHub</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-tag">&#9679; No sign-up &bull; No limits &bull; Instant</div>
+    <h1>Generate <em>Any</em> QR Code<br/>in Seconds</h1>
+    <p class="hero-sub">
+      Turn websites, text, emails, phone numbers, Wi-Fi passwords and contacts
+      into scannable QR codes — free, forever, right in your browser.
+    </p>
+    <a href="#app" class="hero-cta">Start Generating &darr;</a>
+  </section>
+
+  <!-- ===== APP ===== -->
+  <section class="app" id="app">
+    <div class="card">
+      <div class="card-inner">
+
+        <!-- LEFT: INPUT PANEL -->
+        <div class="left">
+
+          <!-- Type tabs -->
+          <div class="tabs" role="tablist">
+            <button class="tab active" role="tab" onclick="switchTab(this,'url')">🌐 Website</button>
+            <button class="tab" role="tab" onclick="switchTab(this,'text')">📝 Text</button>
+            <button class="tab" role="tab" onclick="switchTab(this,'email')">📧 Email</button>
+            <button class="tab" role="tab" onclick="switchTab(this,'phone')">📞 Phone</button>
+            <button class="tab" role="tab" onclick="switchTab(this,'wifi')">📶 Wi-Fi</button>
+            <button class="tab" role="tab" onclick="switchTab(this,'vcard')">👤 Contact</button>
+          </div>
+
+          <!-- Tab: Website URL -->
+          <div id="tab-url" class="tab-panel">
+            <div class="form-group">
+              <label class="field-label" for="f-url">Website URL</label>
+              <input type="url" id="f-url" placeholder="https://yourwebsite.com" oninput="autoGen()" />
+            </div>
+          </div>
+
+          <!-- Tab: Text -->
+          <div id="tab-text" class="tab-panel hidden">
+            <div class="form-group">
+              <label class="field-label" for="f-text">Your Text</label>
+              <textarea id="f-text" placeholder="Type anything — a message, address, coupon code…" oninput="autoGen()"></textarea>
+            </div>
+          </div>
+
+          <!-- Tab: Email -->
+          <div id="tab-email" class="tab-panel hidden">
+            <div class="form-group">
+              <label class="field-label" for="f-email">Email Address</label>
+              <input type="email" id="f-email" placeholder="someone@example.com" oninput="autoGen()" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="f-subject">Subject (optional)</label>
+              <input type="text" id="f-subject" placeholder="Hello!" oninput="autoGen()" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="f-body">Message Body (optional)</label>
+              <textarea id="f-body" placeholder="Your message…" oninput="autoGen()"></textarea>
+            </div>
+          </div>
+
+          <!-- Tab: Phone -->
+          <div id="tab-phone" class="tab-panel hidden">
+            <div class="form-group">
+              <label class="field-label" for="f-phone">Phone Number</label>
+              <input type="tel" id="f-phone" placeholder="+91 98765 43210" oninput="autoGen()" />
+            </div>
+          </div>
+
+          <!-- Tab: Wi-Fi -->
+          <div id="tab-wifi" class="tab-panel hidden">
+            <div class="form-group">
+              <label class="field-label" for="f-ssid">Network Name (SSID)</label>
+              <input type="text" id="f-ssid" placeholder="MyHomeWiFi" oninput="autoGen()" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="f-pass">Password</label>
+              <input type="text" id="f-pass" placeholder="Password" oninput="autoGen()" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="f-enc">Security Type</label>
+              <select id="f-enc" onchange="autoGen()">
+                <option value="WPA">WPA / WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">None (Open Network)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tab: Contact (vCard) -->
+          <div id="tab-vcard" class="tab-panel hidden">
+            <div class="two-col">
+              <div class="form-group">
+                <label class="field-label" for="f-fn">First Name</label>
+                <input type="text" id="f-fn" placeholder="Ravi" oninput="autoGen()" />
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="f-ln">Last Name</label>
+                <input type="text" id="f-ln" placeholder="Kumar" oninput="autoGen()" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="f-vphone">Phone</label>
+              <input type="tel" id="f-vphone" placeholder="+91 98765 43210" oninput="autoGen()" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="f-vemail">Email</label>
+              <input type="email" id="f-vemail" placeholder="ravi@example.com" oninput="autoGen()" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="f-vweb">Website</label>
+              <input type="url" id="f-vweb" placeholder="https://ravi.com" oninput="autoGen()" />
+            </div>
+          </div>
+
+          <!-- Customise Section -->
+          <div class="customise">
+            <p class="section-title">Customise</p>
+            <div class="custom-row">
+              <div class="custom-item">
+                <label for="c-dark">QR Color</label>
+                <input type="color" id="c-dark" value="#000000" onchange="autoGen()" />
+              </div>
+              <div class="custom-item">
+                <label for="c-light">Background</label>
+                <input type="color" id="c-light" value="#ffffff" onchange="autoGen()" />
+              </div>
+            </div>
+            <div class="custom-row">
+              <div class="custom-item wide">
+                <label for="c-size">Size</label>
+                <input type="range" id="c-size" min="128" max="400" value="256" step="8"
+                  oninput="document.getElementById('sz-lbl').textContent = this.value + 'px'; autoGen()" />
+                <span id="sz-lbl" class="range-val">256px</span>
+              </div>
+            </div>
+            <div class="custom-row">
+              <div class="custom-item">
+                <label>Error Correction</label>
+                <div class="ec-btns">
+                  <button class="ec-btn active" data-ec="L" onclick="setEC(this)">L</button>
+                  <button class="ec-btn" data-ec="M" onclick="setEC(this)">M</button>
+                  <button class="ec-btn" data-ec="Q" onclick="setEC(this)">Q</button>
+                  <button class="ec-btn" data-ec="H" onclick="setEC(this)">H</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /left -->
+
+        <!-- RIGHT: QR OUTPUT PANEL -->
+        <div class="right">
+
+          <div class="qr-box" id="qr-box">
+            <!-- Placeholder shown when no QR yet -->
+            <div class="qr-placeholder" id="qr-placeholder">
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.2">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="5" y="5" width="3" height="3" fill="#999" stroke="none"/>
+                <rect x="16" y="5" width="3" height="3" fill="#999" stroke="none"/>
+                <rect x="5" y="16" width="3" height="3" fill="#999" stroke="none"/>
+                <path d="M14 14h2v2h-2zM17 14h3v1h-3zM14 17h1v3h-1zM16 16h1v1h-1zM18 16h2v2h-2zM17 19h3v2h-3z" fill="#999"/>
+              </svg>
+              <p>Fill in your info<br/>to generate a QR</p>
+            </div>
+            <!-- QR renders here (hidden img used for drawing to canvas) -->
+            <div id="qr-output" style="display:none;"></div>
+            <!-- Canvas shown as final QR -->
+            <canvas id="qr-canvas" style="display:none; border-radius:8px;"></canvas>
+          </div>
+
+          <p class="qr-status" id="qr-status">Enter content on the left</p>
+
+          <div class="stat-row" id="stat-row"></div>
+
+          <!-- Download buttons -->
+          <div class="actions">
+            <button class="btn-primary" id="dl-png" onclick="downloadPNG()" disabled>⬇ Download PNG</button>
+            <button class="btn-sec"     id="dl-svg" onclick="downloadSVG()" disabled>⬇ Download SVG</button>
+            <button class="btn-sec"     id="cp-btn" onclick="copyClipboard()" disabled>📋 Copy to Clipboard</button>
+          </div>
+
+        </div><!-- /right -->
+
+      </div><!-- /card-inner -->
+    </div><!-- /card -->
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Pick a type</h4>
+        <p>Choose what your QR code should do — open a URL, share Wi-Fi, save a contact, send an email, and more.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Enter your info</h4>
+        <p>Type in your link, text, or details. The QR code updates live as you type — no button press needed.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Customise it</h4>
+        <p>Pick QR colors, background, size and error correction level to suit your use case or brand.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Download &amp; share</h4>
+        <p>Save as PNG or SVG, copy to clipboard — then print, post or embed anywhere you like.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features">
+    <div class="feat">
+      <div class="feat-icon">⚡</div>
+      <h3>Instant generation</h3>
+      <p>QR codes appear in real-time as you type. Zero delay, zero clicking Generate.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🎨</div>
+      <h3>Full customisation</h3>
+      <p>Change colors, size, and error correction level. Make QR codes that match your brand.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">📱</div>
+      <h3>Works everywhere</h3>
+      <p>Scannable with any phone camera. No special app required. Compatible with all devices.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🔒</div>
+      <h3>100% private</h3>
+      <p>Everything happens in your browser. No data is sent to any server. Works fully offline.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">📥</div>
+      <h3>PNG &amp; SVG export</h3>
+      <p>PNG for quick sharing. SVG for infinite-scale, crisp printing — perfect for posters and merch.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">📋</div>
+      <h3>Copy to clipboard</h3>
+      <p>Instantly paste your QR into docs, presentations or design tools with one click.</p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-logo">QR<span>Studio</span></div>
+    <p class="footer-copy">Built with ❤️ &mdash; Free forever &bull; No data stored &bull; Open source</p>
+    <a class="footer-gh" href="https://github.com/" target="_blank">GitHub ↗</a>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">✓</span>
+    <span id="toast-msg">Done!</span>
+  </div>
+
+  <!-- Our JavaScript -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>
